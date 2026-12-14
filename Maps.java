@@ -57,7 +57,11 @@ public static String getRoom() {                                            //tu
 }
 
 
+public static boolean isWall (int row, int col) {
 
+    return grid[row][col] == '#';
+
+}
 
 
 

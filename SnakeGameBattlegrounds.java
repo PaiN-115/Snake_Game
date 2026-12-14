@@ -8,60 +8,51 @@ public class SnakeGameBattlegrounds {
 
 private static JTextArea BattleGrid = new JTextArea();
 
+private static Timer gameTimer;
 
     public static void GameTick() {
 
         Snake.move();
+
+        if(Maps.isWall(Snake.bodyRow[0], Snake.bodyCol[0])) {
+
+            gameTimer.stop();
+            BattleGrid.setText("Game Over!");
+            return;
+        }
 
         BattleGrid.setText(Maps.getRoom());
 
     }
 
 
+
+
     public static void ArrowPressed(KeyEvent e) {
 
-        if (e.getKeyCode() == KeyEvent.VK_UP) {
+        if (e.getKeyCode() == KeyEvent.VK_UP && Snake.dirRow != 1 ) {
 
             Snake.dirRow = -1;
             Snake.dirCol =  0;
         }
 
-        if(e.getKeyCode() == KeyEvent.VK_DOWN) {
+        if(e.getKeyCode() == KeyEvent.VK_DOWN && Snake.dirRow != -1 ) {
 
             Snake.dirRow =  1;
             Snake.dirCol =  0;
         }
 
-        if(e.getKeyCode() == KeyEvent.VK_LEFT) {
+        if(e.getKeyCode() == KeyEvent.VK_LEFT && Snake.dirCol != 1 ) {
 
             Snake.dirRow =  0;
             Snake.dirCol = -1;
         }
 
-        if(e.getKeyCode() == KeyEvent.VK_RIGHT) {
+        if(e.getKeyCode() == KeyEvent.VK_RIGHT && Snake.dirCol != -1 ) {
 
             Snake.dirRow =  0;
             Snake.dirCol =  1;
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     }
 
@@ -108,7 +99,7 @@ BattleGrid.addKeyListener(new KeyAdapter(){
 public void keyPressed(KeyEvent e) {ArrowPressed(e); }
 });
 
-Timer gameTimer = new Timer (150, e -> GameTick());
+gameTimer = new Timer (150, e -> GameTick());
 gameTimer.start();
 
        }
