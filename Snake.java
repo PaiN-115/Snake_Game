@@ -54,4 +54,23 @@ public class Snake {
         return ' ';                                              //no snake here
     }
 
+    public static void grow() {
+
+        bodyRow[length] = bodyRow[length -1];
+        bodyCol[length] = bodyCol[length -1];
+        length++;
+        
+
+
+
+
+
+
+    }
+
+
+
+
+
+
 }

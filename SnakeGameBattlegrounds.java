@@ -9,7 +9,7 @@ public class SnakeGameBattlegrounds {
     // ===== GAME PARTS (made here so every method can reach them) =====
     private static JTextArea BattleGrid = new JTextArea();       //the box that shows the map
     private static Timer gameTimer;                              //the clock, gets filled in main
-
+    private static int score = 0;
 
     // ===== ONE GAME TICK (runs every time the timer clicks) =====
     public static void GameTick() {
@@ -19,8 +19,16 @@ public class SnakeGameBattlegrounds {
         if (Maps.isWall(Snake.bodyRow[0], Snake.bodyCol[0])) {   //did the head hit a wall?
 
             gameTimer.stop();                                    //stop the clock, snake freezes
-            BattleGrid.setText("Game Over!");                    //show the game over message
+            BattleGrid.setText("Game Over! Score: " + score);                    //show the game over message
             return;                                              //leave early so the map doesnt draw over it
+        }
+
+        if (Snake.bodyRow[0] == PowerUps.foodRow && Snake.bodyCol[0] == PowerUps.foodCol) {
+
+            Snake.grow();
+            score++;
+            PowerUps.spawnFood();
+
         }
 
         BattleGrid.setText(Maps.getRoom());                      //redraw the map with the snake in its new spot
@@ -66,25 +74,25 @@ public class SnakeGameBattlegrounds {
         BattleGrid.setForeground                 (Color.GREEN);  //symbols are green
 
         // ===== SET UP THE GAME =====
-        Maps.buildRoom();                                        //fill the grid with walls and floor
-        Snake.startPL1();                                        //put the snake at its starting spot
-
+        Maps.buildRoom();                                            //fill the grid with walls and floor
+        Snake.startPL1();                                            //put the snake at its starting spot
+        PowerUps.spawnFood();                                        //Spawns food from the PowerUps Class
         BattleGrid.setFont(new Font ("Monospaced", Font.BOLD, 20));  //same width letters so the grid lines up
-        BattleGrid.setText                   (Maps.getRoom());   //grabs map from the Maps class
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);    //closing the window ends the program
-        BattleGrid.setBounds                (02, 02, 980, 955);  //x, y, width, height of the map box
-        frame.add                                 (BattleGrid);  //adds the map box to the window
+        BattleGrid.setText                   (Maps.getRoom());       //grabs map from the Maps class
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);        //closing the window ends the program
+        BattleGrid.setBounds                (02, 02, 980, 955);      //x, y, width, height of the map box
+        frame.add                                 (BattleGrid);      //adds the map box to the window
 
-        frame.setVisible                                (true);  //show the window (last, after everything is added)
+        frame.setVisible                                (true);      //show the window (last, after everything is added)
 
         // ===== KEYS =====
-        BattleGrid.addKeyListener(new KeyAdapter() {             //listens for key presses on the map box
+        BattleGrid.addKeyListener(new KeyAdapter() {                 //listens for key presses on the map box
             public void keyPressed(KeyEvent e) { ArrowPressed(e); }  //java calls this, we pass it to ArrowPressed
         });
 
         // ===== GAME CLOCK =====
-        gameTimer = new Timer (150, e -> GameTick());            //every 150 ms run GameTick
-        gameTimer.start();                                       //start the clock
+        gameTimer = new Timer (150, e -> GameTick());                //every 150 ms run GameTick
+        gameTimer.start();                                           //start the clock
     }
 
 }

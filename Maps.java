@@ -37,6 +37,14 @@ public class Maps {
                 if (piece != ' ') {
                     room = room + piece;                         //snake here, draw it
                 }
+
+                else if (row == PowerUps.foodRow && col == PowerUps.foodCol) {
+
+                    room = room + '*';                      //food here 
+
+
+                }
+
                 else {
                     room = room + grid [row][col];               //no snake, draw the map
                 }
