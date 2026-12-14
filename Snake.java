@@ -3,6 +3,43 @@ public class Snake {
 public static int[] bodyRow  = new int [500];
 public static int[] bodyCol  = new int [500];
 public static int length = 3;
+public static int dirRow = 0;
+public static int dirCol = 1;
+
+
+
+
+public static void move() {
+
+    for(int i = length - 1; i > 0; i-- )    {
+
+        bodyRow[i] = bodyRow[i - 1];
+        bodyCol[i] = bodyCol[i - 1];
+    }
+
+    bodyRow[0] = bodyRow[0] + dirRow;
+    bodyCol[0] = bodyCol[0] + dirCol;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     public static void startPL1() {     //Starting possition for snake player 1 

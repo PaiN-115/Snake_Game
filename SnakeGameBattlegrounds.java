@@ -1,10 +1,29 @@
 import java.awt.*;
 import javax.swing.JFrame;
 import javax.swing.JTextArea;
+import javax.swing.Timer;
 
 public class SnakeGameBattlegrounds {
 
 private static JTextArea BattleGrid = new JTextArea();
+
+
+    public static void GameTick() {
+
+        Snake.move();
+
+        BattleGrid.setText(Maps.getRoom());
+
+
+
+
+
+
+
+    }
+
+
+
 
 
 
@@ -30,6 +49,9 @@ frame.add(BattleGrid);
 
 frame.setVisible(true);
 
-                         }
+Timer gameTimer = new Timer (150, e -> GameTick());
+gameTimer.start();
+
+       }
 
 }
