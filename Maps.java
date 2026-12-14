@@ -3,7 +3,7 @@ public class Maps {
 
 private static char[][] grid = new char [35][81];                         //the maps as a 2d grid of characters
 
-public static void buildRoom(){                                           //fills the grin. walls(#) on the edges and floors(.) everywhere else 
+public static void buildRoom(){                                           //fills the grid. walls(#) on the edges and floors(.) everywhere else 
 
 
         for (int row =0; row < 35; row++) {                               //starts a counter that starts at zero.35 is the outer bound for the row
@@ -22,17 +22,9 @@ public static void buildRoom(){                                           //fill
 
                 }
 
-
-
             }
 
         }
-
-
-
-
-
-
 
 }
 
@@ -44,18 +36,25 @@ public static String getRoom() {                                            //tu
     String room = "";
     for(int row = 0; row < 35; row++ ) {
         for (int col = 0; col < 81; col++) {
-            room = room + grid[row][col];                                   //adds on symbol/char at a time
-            
+            char piece = Snake.pieceAt(row,col); //ask Snake about this spot
+             if (piece != ' ') {
+            room = room + piece;                    // Snake here, draw it
         }
-        room = room + "\n";                                                 // \n = new line at the end of each row
-
+        
+        else {
+            room = room + grid [row][col];          //no snake, draw the map
+        }
     }
+
+    room = room + "\n";                             //end of each row
+
+        }
+        
 
     return room;                                                            //hands the finish map to main
 
     
 }
-
 
 
 

@@ -19,6 +19,7 @@ frame.getContentPane().setBackground(Color.RED);     // makes the window frame R
 BattleGrid.setBackground(Color.BLACK);               //set JText area to color Black
 BattleGrid.setForeground(Color.GREEN);               // set color of the font to green 
 Maps.buildRoom();
+Snake.startPL1();
 BattleGrid.setFont(new Font ("Monospaced", Font.BOLD, 20)); //makes a new font and applies it
 BattleGrid.setText(Maps.getRoom());                  //grabs map from the Maps class
 frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  
