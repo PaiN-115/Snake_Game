@@ -1,4 +1,5 @@
 import java.awt.*;
+import java.awt.event.*;
 import javax.swing.JFrame;
 import javax.swing.JTextArea;
 import javax.swing.Timer;
@@ -14,6 +15,48 @@ private static JTextArea BattleGrid = new JTextArea();
 
         BattleGrid.setText(Maps.getRoom());
 
+    }
+
+
+    public static void ArrowPressed(KeyEvent e) {
+
+        if (e.getKeyCode() == KeyEvent.VK_UP) {
+
+            Snake.dirRow = -1;
+            Snake.dirCol =  0;
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_DOWN) {
+
+            Snake.dirRow =  1;
+            Snake.dirCol =  0;
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_LEFT) {
+
+            Snake.dirRow =  0;
+            Snake.dirCol = -1;
+        }
+
+        if(e.getKeyCode() == KeyEvent.VK_RIGHT) {
+
+            Snake.dirRow =  0;
+            Snake.dirCol =  1;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -21,6 +64,18 @@ private static JTextArea BattleGrid = new JTextArea();
 
 
     }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -48,6 +103,10 @@ frame.add(BattleGrid);
 
 
 frame.setVisible(true);
+
+BattleGrid.addKeyListener(new KeyAdapter(){
+public void keyPressed(KeyEvent e) {ArrowPressed(e); }
+});
 
 Timer gameTimer = new Timer (150, e -> GameTick());
 gameTimer.start();
