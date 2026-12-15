@@ -11,12 +11,16 @@ public class SnakeGameBattlegrounds {
     private static Timer gameTimer;                              //the clock, gets filled in main
     private static int score = 0;
 
+  
+  
+  
+  
     // ===== ONE GAME TICK (runs every time the timer clicks) =====
     public static void GameTick() {
 
         Snake.move();                                            //move the snake one step
 
-        if (Maps.isWall(Snake.bodyRow[0], Snake.bodyCol[0])) {   //did the head hit a wall?
+        if (Maps.isWall(Snake.bodyRow[0], Snake.bodyCol[0]) || Snake.hitSelf()) {   //did the head hit a wall?
 
             gameTimer.stop();                                    //stop the clock, snake freezes
             BattleGrid.setText("Game Over! Score: " + score);                    //show the game over message
@@ -33,6 +37,10 @@ public class SnakeGameBattlegrounds {
 
         BattleGrid.setText(Maps.getRoom());                      //redraw the map with the snake in its new spot
     }
+
+
+
+
 
 
     // ===== ARROW KEYS (change the snake's direction) =====
@@ -58,6 +66,10 @@ public class SnakeGameBattlegrounds {
             Snake.dirCol =  1;
         }
     }
+
+
+
+
 
 
     public static void main (String [] args) {

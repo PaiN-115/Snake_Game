@@ -68,6 +68,24 @@ public class Snake {
 
     }
 
+    public static boolean hitSelf() {
+
+        for (int i = 1; i < length; i++) {
+
+            if(Snake.bodyRow[0] == Snake.bodyRow[i] && Snake.bodyCol[0] == Snake.bodyCol[i]) {
+
+                return true;
+            }
+
+        }
+                return false;
+    }
+
+
+
+
+
+
 
 
 
